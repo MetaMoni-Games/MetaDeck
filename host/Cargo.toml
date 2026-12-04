@@ -1,0 +1,50 @@
+[package]
+name = "meta-deck-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.100"
+clap = { version = "4.6.7", features = ["derive"] }
+meta-deck-amf.workspace = true
+meta-deck-gamestream.workspace = true
+meta-deck-capture.workspace = true
+meta-deck-nvenc.workspace = true
+meta-deck-proto.workspace = true
+meta-deck-stream.workspace = true
+meta-deck-video.workspace = true
+meta-deck-winsys.workspace = true
+meta-deck-winio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10.9"
+tokio = { workspace = true, features = [
+    "io-util",
+    "macros",
+    "net",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+    "time",
+] }
+tracing.workspace = true
+tokio-util = "0.7.18"
+tracing-subscriber.workspace = true
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dxgi",
+    "Win32_NetworkManagement_Dns",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+embed-manifest = "1.5.1"
+
+[dev-dependencies]
+meta-deck-platform.workspace = true
+tempfile = "3.27.0"

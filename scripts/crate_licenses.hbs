@@ -1,0 +1,33 @@
+# Licences of the Rust crates in meta-deck-host
+
+Written by `scripts/crate_licenses.py` from `Cargo.lock`. Do not edit by hand.
+`THIRD-PARTY.md` lists the upstream projects the host was ported from; this file lists the crates.io
+dependencies that are compiled into the program. Where a crate offers a choice of licences, the host uses it
+under the licence it is listed under here.
+
+{{#each overview}}
+- {{{name}}} ({{count}})
+{{/each}}
+
+{{#each licenses}}
+## {{{name}}}
+
+Used by:
+
+{{#each used_by}}
+- {{crate.name}} {{crate.version}}{{#if crate.repository}} - {{crate.repository}}{{/if}}
+{{/each}}
+
+~~~~
+{{{text}}}
+~~~~
+
+{{/each}}
+## Opus
+
+The crate `audiopus_sys` builds and links the Opus codec from the source it carries. Its licence
+(`opus/COPYING` in that crate):
+
+~~~~
+OPUS_LICENSE_TEXT
+~~~~

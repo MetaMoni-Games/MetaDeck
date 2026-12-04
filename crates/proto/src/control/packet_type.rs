@@ -1,0 +1,17 @@
+pub const START_A: u16 = 0x0305;
+pub const START_B: u16 = 0x0307;
+pub const INVALIDATE_REF_FRAMES: u16 = 0x0301;
+pub const LOSS_STATS: u16 = 0x0201;
+pub const FRAME_STATS: u16 = 0x0204;
+pub const INPUT_DATA: u16 = 0x0206;
+pub const RUMBLE_DATA: u16 = 0x010b;
+pub const TERMINATION: u16 = 0x0109;
+pub const PERIODIC_PING: u16 = 0x0200;
+pub const REQUEST_IDR_FRAME: u16 = 0x0302;
+pub const ENCRYPTED: u16 = 0x0001;
+pub const HDR_MODE: u16 = 0x010e;
+pub const RUMBLE_TRIGGER_DATA: u16 = 0x5500;
+pub const SET_MOTION_EVENT: u16 = 0x5501;
+pub const SET_RGB_LED: u16 = 0x5502;
+pub const SET_ADAPTIVE_TRIGGERS: u16 = 0x5503;
+pub const SET_PLAYER_LEDS: u16 = 0x5504;

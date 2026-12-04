@@ -1,0 +1,15 @@
+[package]
+name = "meta-deck-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+meta-deck-platform.workspace = true
+aes = "0.8.4"
+aes-gcm = "0.10.3"
+cbc = "0.1.2"
+fec-rs = "0.1.0"
+thiserror.workspace = true
+tracing.workspace = true

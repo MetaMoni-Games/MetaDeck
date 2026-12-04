@@ -1,0 +1,21 @@
+mod batch;
+mod client;
+pub mod config;
+pub mod error;
+pub mod event;
+mod gamepad;
+pub mod handler;
+mod keyboard;
+mod mouse;
+pub mod packet;
+pub mod retained;
+pub mod touch_port;
+
+pub use config::{GamepadDriver, InputConfig};
+pub use error::InputError;
+pub use event::InputEvent;
+pub use gamepad::MAX_GAMEPADS;
+pub use handler::InputHandler;
+pub use packet::InputPacket;
+pub use retained::{InputStore, PlatformFactory, SharedPlatform};
+pub use touch_port::{DisplayGeometry, StreamTouchPort};

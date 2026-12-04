@@ -1,0 +1,23 @@
+[package]
+name = "meta-deck-stream"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+meta-deck-platform.workspace = true
+meta-deck-proto.workspace = true
+meta-deck-nvenc.workspace = true
+meta-deck-winsys.workspace = true
+socket2 = "0.6.4"
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "time"] }
+tokio-enet = "0.1.1"
+tracing.workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
+aes = "0.8.4"
+cbc = "0.1.2"
+fec-rs = "0.1.0"
