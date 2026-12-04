@@ -22,9 +22,18 @@ Only what is still open. Per-crate port items are in `crates/*/TODO.md`.
   which is not part of this repository (`.gitignore`); `THIRD-PARTY.md` "Where each `reference/` folder comes from"
   says what to check out. Tried from a fresh clone on 2026-12-04 (see `THIRD-PARTY.md` "Generated from upstream
   headers"): both outputs came out byte for byte the same as the committed files.
-- No CI. A hosted runner has no GPU, no desktop session and no audio device: decide which tests run there (the NVENC
-  tests skip themselves without an NVIDIA GPU, the capture tests without an output; the three tests above need a skip
-  list).
+- CI (`.github/workflows/ci.yml`, 2026-12-04) runs fmt, clippy, `cargo test --workspace --no-run` and the tests of
+  `proto`, `codec`, `amf`, `nvenc` (skip themselves without an NVIDIA GPU) and `gamestream`. Not run there, because a
+  hosted runner has no GPU, no audio endpoint, no Steam Streaming Speakers and no interactive desktop. Read from the
+  code, these would fail on such a runner: `hardware_pipeline` (video, no hardware encoder),
+  `loopback_capture_of_the_default_render_device_encodes_to_opus`, `dropping_the_runner_stops_both_threads`,
+  `sink_info_reports_the_default_device_and_the_steam_virtual_sinks`,
+  `default_render_device_opens_for_every_supported_channel_count` (winio, no audio endpoint),
+  `steam_streaming_speakers_are_found_on_this_pc` (winio), `cursor_position_is_readable_without_moving_it` (winio),
+  `snapshot_returns_a_desktop_frame` (capture), `injected_text_reaches_the_clipboard_and_comes_back` (winsys).
+  Undecided without a run: the capture converter tests on the Basic Render Driver, the timing tests of `capture` and
+  `winsys` on a loaded VM, the hidden PIN dialog tests and USO segmentation in `winsys`, the `stream` loopback tests.
+  Widen the CI one crate at a time after a run shows what passes there.
 - `crates/gamestream/TODO.md`: no cap on request head/body size (no value exists in the references; HTTPS is behind
   the client certificate and the body is never used). Decide before the host is recommended for internet exposure.
 

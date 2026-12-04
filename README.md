@@ -80,6 +80,10 @@ the text on the Windows clipboard. Skip them on a PC somebody is using:
 cargo test --workspace -- --skip snapshot_returns_a_desktop_frame --skip hardware_pipeline --skip injected_text_reaches_the_clipboard_and_comes_back
 ```
 
+CI (`.github/workflows/ci.yml`, GitHub's `windows-latest`) checks formatting and clippy, builds every test, and runs
+the tests of `proto`, `codec`, `amf`, `nvenc` and `gamestream`. The other crates need what a hosted runner does not
+have (a GPU, an audio device, Steam Streaming Speakers, an interactive desktop); run their tests on a Windows PC.
+
 ## Commands
 ```
 meta-deck-host [--state-dir <DIR>] [--bind-address <IP>] [--port <PORT>] <COMMAND>
