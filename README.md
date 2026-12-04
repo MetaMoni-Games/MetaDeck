@@ -6,6 +6,9 @@ AMF on AMD), system audio (Opus) and keyboard, mouse, touch, pen and gamepad inp
 This is the PC side of MetaDeck, a tool for using the desktop and remote PCs from inside a VR headset. It also works
 on its own with any Moonlight client. The binary is `meta-deck-host` and the crates are `meta-deck-*`.
 
+MetaDeck on Steam: https://store.steampowered.com/app/2115740/ (the store page is not public yet; until it is, the
+link opens the Steam front page).
+
 ## Get it
 There are no prebuilt binaries yet. Clone and build (requirements under "Build"):
 

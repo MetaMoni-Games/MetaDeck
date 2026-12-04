@@ -69,6 +69,11 @@ Generated from upstream headers:
   `include/ffnvcodec/nvEncodeAPI.h` of nv-codec-headers.
 - `crates/amf/src/constants.rs`: `scripts/gen_amf_constants.py`, from the AMF and FFmpeg headers above.
 
+Checked on 2026-12-04 from a fresh clone: `reference/nv-codec-headers` at `0a6fba9a2820628b8103464f4c8753ee05838baa`,
+`reference/amf` at `57ee0cfb0e1a08d9041f77435653794c1b012be0` (only `amf/public/include`), `reference/ffmpeg-amf/libavutil/pixfmt.h`
+from FFmpeg `946fcce07b6dcd0331c8cc609192aeff5e1924f8`. With rust-bindgen 0.73.2, libclang 22.1.8 and rustfmt 1.11.0
+both scripts wrote files identical to the committed ones (SHA-256 compared).
+
 ## Licence text not found
 
 - nv-codec-headers: the snapshot has no `LICENSE` or `COPYING` file. The per-file notices were copied from the top of

@@ -20,7 +20,8 @@ Only what is still open. Per-crate port items are in `crates/*/TODO.md`.
 - Generator scripts: `scripts/gen_nvenc_bindings.sh` (output `crates/nvenc/src/bindings.rs`) and
   `scripts/gen_amf_constants.py` (output `crates/amf/src/constants.rs`) read the upstream headers from `reference/`,
   which is not part of this repository (`.gitignore`); `THIRD-PARTY.md` "Where each `reference/` folder comes from"
-  says what to check out. Not yet tried from a fresh clone.
+  says what to check out. Tried from a fresh clone on 2026-12-04 (see `THIRD-PARTY.md` "Generated from upstream
+  headers"): both outputs came out byte for byte the same as the committed files.
 - No CI. A hosted runner has no GPU, no desktop session and no audio device: decide which tests run there (the NVENC
   tests skip themselves without an NVIDIA GPU, the capture tests without an output; the three tests above need a skip
   list).
